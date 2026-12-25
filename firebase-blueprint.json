@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account, PII (email, phone, opt-in location), and privacy/lock settings owned by the user and viewable by verified admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "Authenticated Google email" },
+        "phoneNumber": { "type": "string", "description": "Optional user-provided phone number" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "username": { "type": "string", "description": "Unique handle" },
+        "about": { "type": "string", "description": "About / bio text" },
+        "photoUrl": { "type": "string", "description": "Profile avatar URL or preset key" },
+        "termsAccepted": { "type": "boolean" },
+        "onboardingComplete": { "type": "boolean" },
+        "chatLockEnabled": { "type": "boolean" },
+        "biometricEnabled": { "type": "boolean" },
+        "hideLockedNotifications": { "type": "boolean" },
+        "lockTimeoutSeconds": { "type": "integer" },
+        "secretCodeHash": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "deviceModel": { "type": "string", "description": "Device manufacturer and model" },
+        "androidVersion": { "type": "string", "description": "Android OS release version" },
+        "appVersion": { "type": "string", "description": "LeafChat version name" },
+        "locationSharingEnabled": { "type": "boolean", "description": "Explicit user opt-in for sharing foreground location with admin" },
+        "latitude": { "type": "number", "description": "Last shared latitude" },
+        "longitude": { "type": "number", "description": "Last shared longitude" },
+        "locationLabel": { "type": "string", "description": "Reverse-geocoded city/country label" },
+        "locationUpdatedAt": { "type": "string", "format": "date-time" },
+        "suspended": { "type": "boolean", "description": "Admin-managed suspension status" },
+        "adminNote": { "type": "string", "description": "Admin-only moderation note" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "username", "termsAccepted", "onboardingComplete", "createdAt", "updatedAt"]
+    },
+    "AdminConfig": {
+      "title": "AdminConfig",
+      "description": "Admin-only configuration storing salted SHA-256 hash of the admin panel passcode.",
+      "type": "object",
+      "properties": {
+        "passcodeHash": { "type": "string" },
+        "passcodeSalt": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["passcodeHash", "passcodeSalt", "updatedBy", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Publicly discoverable messaging profile without sensitive PII such as email, phone, or location.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "about": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "onlineStatus": { "type": "string", "enum": ["ONLINE", "OFFLINE"] },
+        "discoverable": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "username", "discoverable", "onlineStatus", "createdAt", "updatedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "One-to-one or group conversation metadata.",
+      "type": "object",
+      "properties": {
+        "chatType": { "type": "string", "enum": ["DIRECT", "GROUP"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageType": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "typingUids": { "type": "array" },
+        "pinnedMessageId": { "type": "string" },
+        "pinnedMessageText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatType", "title", "memberUids", "adminUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a chat room with denormalized memberUids for flat rule evaluation.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VIDEO", "DOCUMENT", "AUDIO", "VOICE", "STICKER", "GIF", "SYSTEM"] },
+        "body": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "mediaLabel": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "replyToId": { "type": "string" },
+        "replyToSender": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "forwarded": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "pinned": { "type": "boolean" },
+        "reactions": { "type": "object" },
+        "readByUids": { "type": "array" },
+        "deliveredToUids": { "type": "array" },
+        "starredByUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "senderName", "memberUids", "messageType", "body", "createdAt", "updatedAt"]
+    },
+    "UserChatPref": {
+      "title": "UserChatPref",
+      "description": "Per-user private state for a chat.",
+      "type": "object",
+      "properties": {
+        "archived": { "type": "boolean" },
+        "muted": { "type": "boolean" },
+        "locked": { "type": "boolean" },
+        "pinned": { "type": "boolean" },
+        "unreadCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["archived", "muted", "locked", "pinned", "unreadCount", "createdAt", "updatedAt"]
+    },
+    "StatusUpdate": {
+      "title": "StatusUpdate",
+      "description": "Status update / story.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerPhotoUrl": { "type": "string" },
+        "updateType": { "type": "string", "enum": ["TEXT", "IMAGE"] },
+        "caption": { "type": "string" },
+        "backgroundColorHex": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "viewerUids": { "type": "array" },
+        "publicStatus": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "updateType", "caption", "publicStatus", "createdAt"]
+    },
+    "Community": {
+      "title": "Community",
+      "description": "Community group hub.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "iconEmoji": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "channelCount": { "type": "integer" },
+        "publicCommunity": { "type": "boolean" },
+        "latestAnnouncement": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "memberUids", "channelCount", "publicCommunity", "createdAt", "updatedAt"]
+    },
+    "CallLog": {
+      "title": "CallLog",
+      "description": "Per-user call history entry.",
+      "type": "object",
+      "properties": {
+        "peerId": { "type": "string" },
+        "peerName": { "type": "string" },
+        "peerPhotoUrl": { "type": "string" },
+        "callType": { "type": "string", "enum": ["VOICE", "VIDEO"] },
+        "direction": { "type": "string", "enum": ["INCOMING", "OUTGOING", "MISSED"] },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["peerId", "peerName", "callType", "direction", "durationSec", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-only and verified-admin-readable private account, phone, device, and opt-in location."
+    },
+    "/admin_config/{configId}": {
+      "schema": { "$ref": "#/entities/AdminConfig" },
+      "description": "Admin-only passcode hash configuration."
+    },
+    "/users/{userId}/chatPrefs/{chatId}": {
+      "schema": { "$ref": "#/entities/UserChatPref" },
+      "description": "Owner-only lock, mute, archive, pin, and unread count per chat."
+    },
+    "/users/{userId}/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallLog" },
+      "description": "Owner-only voice and video call log history."
+    },
+    "/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Discoverable non-PII user profiles."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Direct and group chat metadata restricted to memberUids."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages restricted to denormalized memberUids."
+    },
+    "/updates/{updateId}": {
+      "schema": { "$ref": "#/entities/StatusUpdate" },
+      "description": "Public status updates."
+    },
+    "/communities/{communityId}": {
+      "schema": { "$ref": "#/entities/Community" },
+      "description": "Public communities and announcements."
+    }
+  }
+}

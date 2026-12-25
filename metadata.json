@@ -1,0 +1,6 @@
+{
+  "name": "LeafChat",
+  "description": "Private real-time messaging app with Google Sign-In, group chats, voice notes, media sharing, updates, communities, calls, and biometric chat lock.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
